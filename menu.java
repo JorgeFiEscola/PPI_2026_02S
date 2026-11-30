@@ -144,7 +144,7 @@ public class menu {
             } else if (opcao == 6) {
                 menuServicos(usuario); 
             } else if (opcao == 7) {
-                System.out.println("Aqui estão suas Peças");
+                Pecas.menuPecas(usuario);
             } else if (opcao == 8) {
                 menuRelatorios(usuario);
             } else if (opcao == 0) {
@@ -178,7 +178,7 @@ public class menu {
             } else if (opcao == 2) {
                 menuServicos(usuario);
             } else if (opcao == 3) {
-                menuAtendimentos(usuario);
+                AtendimentoFuncionario.menuAtendimentosFuncionario(usuario);
             } else if (opcao == 4) {
                 System.out.println("Aqui está seu Histórico");
             } else if (opcao == 5) {
@@ -388,6 +388,10 @@ public class menu {
                         }
                         totalServico[posicao] = maoObra[posicao] + somaPecas;
                         quantidadeServicos++;
+                        for (int p = 0; p < qtd; p++) {
+                            Pecas.registrarPecaDoServico(descricaoPeca[posicao][p], valorPeca[posicao][p],
+                                    statusPeca[posicao][p].equals("Disponivel"), numero, posicao, p);
+                        }
                         System.out.println("\nServiço Cadastrado!");
                         System.out.printf("Total do Serviço: R$ %.2f%n", totalServico[posicao]);
                     } else {
