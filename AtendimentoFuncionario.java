@@ -1,3 +1,4 @@
+
 import java.util.Scanner;
 
 // Atendimentos do funcionário (opção 3 do menu do funcionário)

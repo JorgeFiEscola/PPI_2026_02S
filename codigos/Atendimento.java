@@ -1,3 +1,4 @@
+package codigos;
 import java.util.Scanner;
 
 // P5 - Registrar atendimento

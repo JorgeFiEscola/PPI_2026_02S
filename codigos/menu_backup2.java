@@ -1,3 +1,4 @@
+package codigos;
 import java.util.Scanner;
 
 public class menu_backup2 {
@@ -133,7 +134,6 @@ public class menu_backup2 {
 
             if (opcao == 1) {
                 System.out.println("Voce está na visao Geral da Oficina");
-                System.out.println("Voce está na visão Geral da Oficina");
             } else if (opcao == 2) {
                 menuAtendimentos(usuario); 
             } else if (opcao == 3) {

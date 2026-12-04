@@ -18,12 +18,12 @@ public class Pecas {
 
     // Vetores que guardam as peças (a mesma posição nos vetores é a mesma peça)
     static String[] pecaNome = new String[LIMITE];        // nome da peça
-    static int[] pecaQuantidade = new int[LIMITE];        // quantidade necessária
+    static int[] pecaQuantidade = new int[LIMITE];        //  chegada
+    static int[] pecaAtendimento = new int[LIMITE];       // número do atendimento que precisa da peça
+    static String[] pecaSituacao = new String[LIMITE];    // Pendente ou Recquantidade necessária
     static double[] pecaValor = new double[LIMITE];       // valor unitário (0 = ainda não definido)
     static String[] pecaFornecedor = new String[LIMITE];  // de onde a peça vem
-    static String[] pecaPrevisao = new String[LIMITE];    // previsão de chegada
-    static int[] pecaAtendimento = new int[LIMITE];       // número do atendimento que precisa da peça
-    static String[] pecaSituacao = new String[LIMITE];    // Pendente ou Recebida
+    static String[] pecaPrevisao = new String[LIMITE];    // previsão deebida
     static int[] pecaServico = new int[LIMITE];           // posição do serviço (no menu) que usa a peça (-1 = não veio de um serviço)
     static int[] pecaPosicao = new int[LIMITE];           // posição da peça dentro desse serviço
 
