@@ -1,3 +1,4 @@
+package codigos;
 public static void historicoFuncionario(String nomeFuncionario) {
 
     boolean encontrado = false;

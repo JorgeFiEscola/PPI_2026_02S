@@ -1,3 +1,4 @@
+package codigos;
 
     // ==================== CADASTRAR (CHEFE) ====================
     static void cadastrarPeca(Scanner sc) {

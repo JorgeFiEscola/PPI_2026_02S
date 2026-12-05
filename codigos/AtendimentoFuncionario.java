@@ -1,3 +1,6 @@
+import menu;
+
+package codigos;
 static void listarAtendimentos() {
 
         if (menu.totalAtendimentos == 0) {
