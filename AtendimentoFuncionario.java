@@ -1,68 +1,4 @@
-
-import java.util.Scanner;
-
-// Atendimentos do funcionário (opção 3 do menu do funcionário)
-// Precisa do menu.java e do Pecas.java na mesma pasta
-// (usa lerInt e os dados de atendimentos, veículos e serviços que estão no menu)
-//
-// O funcionário consulta e acompanha, mas não cadastra nem exclui nada (só o chefe faz isso)
-//
-// Pensando no banco de dados (SQL): as observações viram uma tabela "observacoes"
-// (atendimento, texto), uma linha para cada observação
-public class AtendimentoFuncionario {
-
-    // Observações de cada atendimento: cada linha da matriz é um atendimento (até 10 observações por atendimento)
-    static String[][] observacoes = new String[100][10];
-    static int[] totalObservacoes = new int[100];
-
-    // ==================== MENU DO FUNCIONÁRIO ====================
-    static void menuAtendimentosFuncionario(Scanner sc) {
-        int opcao = -1;
-
-        // repete até a pessoa digitar 0
-        while (opcao != 0) {
-
-            System.out.println("\n=== ATENDIMENTOS - FUNCIONARIO ===");
-            System.out.println("1 - Listar atendimentos");
-            System.out.println("2 - Consultar detalhes de um atendimento");
-            System.out.println("3 - Buscar atendimento por placa");
-            System.out.println("4 - Registrar atendimento (na ausencia do chefe)");
-            System.out.println("5 - Atualizar status do atendimento");
-            System.out.println("6 - Registrar observacao");
-            System.out.println("7 - Solicitar peca");
-            System.out.println("8 - Consultar pecas pendentes");
-            System.out.println("0 - Voltar");
-            System.out.print("Escolha: ");
-            opcao = menu.lerInt(sc);
-
-            if (opcao == 1) {
-                listarAtendimentos();
-            } else if (opcao == 2) {
-                consultarDetalhes(sc);
-            } else if (opcao == 3) {
-                buscarPorPlaca(sc);
-            } else if (opcao == 4) {
-                // o funcionário só abre atendimento quando o chefe não está (regra do documento)
-                // quem registra é o próprio menu.java, o mesmo método que o chefe usa
-                menu.registrarAtendimento(sc);
-            } else if (opcao == 5) {
-                atualizarStatus(sc);
-            } else if (opcao == 6) {
-                registrarObservacao(sc);
-            } else if (opcao == 7) {
-                solicitarPeca(sc);
-            } else if (opcao == 8) {
-                Pecas.listarPendentes(false);
-            } else if (opcao == 0) {
-                System.out.println("Voltando ao menu...");
-            } else {
-                System.out.println("Opcao invalida!");
-            }
-        }
-    }
-
-    // ==================== CONSULTAR ====================
-    static void listarAtendimentos() {
+static void listarAtendimentos() {
 
         if (menu.totalAtendimentos == 0) {
             System.out.println("Nenhum atendimento registrado!");
@@ -271,4 +207,4 @@ public class AtendimentoFuncionario {
 
         return numero;
     }
-}
+
