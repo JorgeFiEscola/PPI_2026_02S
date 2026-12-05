@@ -1,0 +1,27 @@
+// ==================== PERFIL DO FUNCIONARIO ====================
+public static void verPerfilFuncionario() {
+
+    System.out.println("\n========== MEU PERFIL ==========");
+
+    boolean encontrado = false;
+
+    for (int i = 0; i < totalFuncionarios; i++) {
+
+        if (nomesFuncionarios[i].equalsIgnoreCase(funcionarioLogado)) {
+
+            System.out.println("Nome: " + nomesFuncionarios[i]);
+            System.out.println("Telefone: " + telefonesFuncionarios[i]);
+            System.out.println("Cargo: " + cargosFuncionarios[i]);
+            System.out.println("Situacao: " + situacoesFuncionarios[i]);
+
+            encontrado = true;
+            break;
+        }
+    }
+
+    if (!encontrado) {
+        System.out.println("Dados do funcionario nao encontrados.");
+    }
+
+    System.out.println("================================");
+}
