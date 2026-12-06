@@ -50,7 +50,7 @@ public class menu {
 
     // GERENCIAMENTO DE PECAS
     static final int LIMITE = MAX_SERVICOS * MAX_PECAS + 100;
-    static final String PREVISAO_PADRAO = "A definir";
+    static final String PREVISAO_PADRAO = "A Ser Definido...";
     static int totalPecas = 0;
     static String[] pecaNome = new String[LIMITE];
     static int[] pecaQuantidade = new int[LIMITE];
@@ -66,23 +66,27 @@ public class menu {
     static String[][] observacoes = new String[100][10];
     static int[] totalObservacoes = new int[100];
 
-    public static void main(String[] args) {
+        public static void main(String[] args) {
         Scanner usuario = new Scanner(System.in);
+        boolean sair = false;
+
+        while (!sair){
         int tipoUsuario = 0;
 
         while (tipoUsuario != 1 && tipoUsuario != 2) {
-            System.out.println("Digite 1 para Administrador ou 2 para Funcionario:");
+            System.out.println("Digite 1 para Administrador");
+            System.out.println("Digite 2 para Funcionario\n");
             tipoUsuario = lerInt(usuario);
             if (tipoUsuario != 1 && tipoUsuario != 2) {
-                System.out.println("Opcao invalida! Tente novamente.\n");
+                System.out.println("Opção Inválida! Tente Novamente.\n");
             }
         }
 
         boolean loginSucesso = false;
         String nome = "";
         while (!loginSucesso) {
-            System.out.println("Digite suas credenciais para confirmacao.\n");
-            System.out.print("Digite seu nome: ");
+            System.out.println("Digite suas Credenciais para Confirmação.\n");
+            System.out.print("Digite seu Nome: ");
             nome = usuario.nextLine();
             System.out.print("Digite seu CPF: ");
             String cpf = usuario.nextLine();
@@ -91,7 +95,7 @@ public class menu {
                 (tipoUsuario == 2 && nome.equals("Adilson") && cpf.equals("12345"))) {
                 loginSucesso = true;
             } else {
-                System.out.println("\nCredenciais incorretas! Tente novamente.\n");
+                System.out.println("\nCredenciais Incorretas! Tente Novamente.\n");
             }
         }
 
@@ -99,10 +103,11 @@ public class menu {
             System.out.println("\nPainel do Administrador " + nome + "!\n");
             menuAdministrador(usuario);
         } else {
-            System.out.println("\nPainel do Funcionario " + nome + "!\n");
-            funcionarioLogado = nome;
+            System.out.println("\nPainel do Funcionário " + nome + "!\n");
             menuFuncionario(usuario);
         }
+        System.out.println("\nRetornando a Tela Inicial...\n");
+    }
         usuario.close();
     }
 
@@ -113,7 +118,7 @@ public class menu {
             try {
                 return Integer.parseInt(entrada);
             } catch (NumberFormatException e) {
-                System.out.print("Digite um numero inteiro valido: ");
+                System.out.print("Digite um número inteiro válido: ");
             }
         }
     }
@@ -124,7 +129,7 @@ public class menu {
             try {
                 return Double.parseDouble(entrada);
             } catch (NumberFormatException e) {
-                System.out.print("Digite um valor valido: ");
+                System.out.print("Digite um valor válido: ");
             }
         }
     }
@@ -133,16 +138,16 @@ public class menu {
         boolean sair = false;
         while (!sair) {
             System.out.println("\n--Menu do Adm--\n");
-            System.out.println("1. Visao geral da oficina");
-            System.out.println("2. Gerenciar atendimentos");
+            System.out.println("1. Visao geral da Oficina");
+            System.out.println("2. Gerenciar Atendimentos");
             System.out.println("3. Gerenciar Clientes");
-            System.out.println("4. Gerenciar Veiculos");
-            System.out.println("5. Gerenciar Funcionarios");
-            System.out.println("6. Gerenciar servicos e orcamentos");
-            System.out.println("7. Gerenciar pecas");
-            System.out.println("8. Historico e relatorios");
+            System.out.println("4. Gerenciar Veículos");
+            System.out.println("5. Gerenciar Funcionários");
+            System.out.println("6. Gerenciar Serviços e Orçamentos");
+            System.out.println("7. Gerenciar Peças");
+            System.out.println("8. Histórico e Relatórios");
             System.out.println("0. Sair");
-            System.out.print("Escolha uma opcao: ");
+            System.out.print("Escolha uma Opcão: ");
             int opcao = lerInt(usuario);
             System.out.println();
 
@@ -166,7 +171,7 @@ public class menu {
                 sair = true;
                 System.out.println("Saindo do painel do Administrador...");
             } else {
-                System.out.println("Opcao invalida!");
+                System.out.println("Opção Inválida!");
             }
         }
     }
@@ -185,10 +190,10 @@ public class menu {
 
         for (int i = 0; i < totalAtendimentos; i++) {
             String situacao = status[i] == null ? "" : status[i].toLowerCase(java.util.Locale.ROOT);
-            boolean entregue = situacao.contains("entregue");
-            boolean cancelado = situacao.contains("cancelad");
-            boolean concluido = entregue || situacao.contains("conclu") || situacao.contains("finaliz");
-            boolean pronto = situacao.contains("pronto") || situacao.contains("retirada");
+            boolean entregue = situacao.contains("Entregue!");
+            boolean cancelado = situacao.contains("Cancelado!");
+            boolean concluido = entregue || situacao.contains("Concluído!") || situacao.contains("Finalizado!");
+            boolean pronto = situacao.contains("Pronto!") || situacao.contains("Retirada!");
 
             if (concluido) {
                 concluidos++;
@@ -197,15 +202,15 @@ public class menu {
             } else if (!cancelado) {
                 emAndamento++;
             }
-            if (situacao.contains("atrasad")) atrasadosSinalizados++;
-            if (situacao.contains("aguardando aprova")) aprovacoesSinalizadas++;
+            if (situacao.contains("Atrasado!")) atrasadosSinalizados++;
+            if (situacao.contains("Aguardando Aprovação!")) aprovacoesSinalizadas++;
 
             // Conta cada placa uma unica vez nos atendimentos nao entregues/cancelados.
             if (!entregue && !cancelado && placasAtendimento[i] != null) {
                 boolean placaJaContada = false;
                 for (int j = 0; j < i; j++) {
                     String situacaoAnterior = status[j] == null ? "" : status[j].toLowerCase(java.util.Locale.ROOT);
-                    if (!situacaoAnterior.contains("entregue") && !situacaoAnterior.contains("cancelad")
+                    if (!situacaoAnterior.contains("Entregue!") && !situacaoAnterior.contains("Cancelado!")
                             && placasAtendimento[i].equalsIgnoreCase(placasAtendimento[j])) {
                         placaJaContada = true;
                         break;
@@ -230,29 +235,29 @@ public class menu {
             if ("Pendente".equals(pecaSituacao[i])) pecasIndisponiveis++;
         }
         System.out.println("\n======================================");
-        System.out.println(" DALLCAR - VISAO GERAL");
+        System.out.println(" DALLCAR - VISÃO GERAL");
         System.out.println("======================================");
 
         System.out.println("\n--- RESUMO DA OFICINA ---");
-        System.out.println("Veiculos na oficina: " + veiculosNaOficina);
-        System.out.println("Atendimentos em andamento: " + emAndamento);
-        System.out.println("Atendimentos concluidos: " + concluidos);
-        System.out.println("Atendimentos sinalizados como atrasados: " + atrasadosSinalizados);
-        System.out.println("Prontos para retirada: " + prontos);
+        System.out.println("Veiculos na Oficina: " + veiculosNaOficina);
+        System.out.println("Atendimentos em Andamento: " + emAndamento);
+        System.out.println("Atendimentos Concluídos: " + concluidos);
+        System.out.println("Atendimentos Sinalizados como Atrasados: " + atrasadosSinalizados);
+        System.out.println("Prontos para Retirada: " + prontos);
        
 
         System.out.println("\n--- ALERTAS IMPORTANTES ---");
         boolean temAlerta = false;
         if (atrasadosSinalizados > 0) {
-            System.out.println("[!] " + atrasadosSinalizados + " atendimento(s) sinalizado(s) como atrasado(s).");
+            System.out.println("[!] " + atrasadosSinalizados + " Atendimento(s) sinalizado(s) como Atrasado(s).");
             temAlerta = true;
         }
         if (aprovacoesSinalizadas > 0) {
-            System.out.println("[!] " + aprovacoesSinalizadas + " atendimento(s) aguardando aprovacao.");
+            System.out.println("[!] " + aprovacoesSinalizadas + " Atendimento(s) aguardando Aprovação.");
             temAlerta = true;
         }
         if (servicosSemPecas > 0) {
-            System.out.println("[!] " + servicosSemPecas + " servico(s) com falta de pecas.");
+            System.out.println("[!] " + servicosSemPecas + " Serviço(s) com falta de Peças.");
             temAlerta = true;
         }
         if (!temAlerta) System.out.println("Nenhum alerta identificado nos registros atuais.");
@@ -269,34 +274,34 @@ public class menu {
                     }
                 }
             }
-            if (situacao.contains("atrasad") || situacao.contains("prioridade")
-                    || situacao.contains("aguardando aprova") || faltaPeca) {
-                String motivo = situacao.contains("atrasad") ? "ATRASADO"
-                        : faltaPeca ? "AGUARDANDO PECA"
-                        : situacao.contains("aguardando aprova") ? "AGUARDANDO APROVACAO" : "PRIORIDADE";
+            if (situacao.contains("Atrasado!") || situacao.contains("Prioridade!")
+                    || situacao.contains("Aguardando Aprovação!") || faltaPeca) {
+                String motivo = situacao.contains("Atrasado!") ? "ATRASADO"
+                        : faltaPeca ? "AGUARDANDO PEÇA"
+                        : situacao.contains("Aguardando Aprovação!") ? "AGUARDANDO APROVAÇÃO" : "PRIORIDADE";
                 System.out.println(placasAtendimento[i] + " - " + problemas[i] + " - " + motivo);
                 prioritarios++;
             }
         }
-        if (prioritarios == 0) System.out.println("Nenhum atendimento prioritario identificado.");
+        if (prioritarios == 0) System.out.println("Nenhum Atendimento prioritario Identificado.");
 
-        System.out.println("\n--- PROXIMAS ENTREGAS ---");
-        System.out.println("Sem previsoes cadastradas (o sistema ainda nao possui data prevista de entrega).");
+        System.out.println("\n--- PRÓXIMAS ENTREGAS ---");
+        System.out.println("Sem previsões cadastradas (o sistema ainda não possui data prevista de entrega).");
 
-        System.out.println("\n--- CONTROLE DE PECAS ---");
-        System.out.println("Pecas aguardando disponibilidade: " + pecasIndisponiveis);
-        System.out.println("Pecas recebidas hoje: nao disponivel (sem registro de recebimento).");
-        System.out.println("Pecas com entrega atrasada: nao disponivel (sem prazo da peca).");
+        System.out.println("\n--- CONTROLE DE PEÇAS ---");
+        System.out.println("Peças aguardando disponibilidade: " + pecasIndisponiveis);
+        System.out.println("Peças recebidas hoje: Não Disponível (sem registro de recebimento).");
+        System.out.println("Peças com entrega atrasada: Não Disponível (sem prazo da peça).");
 
         System.out.println("\n--- ORCAMENTOS ---");
-        System.out.println("Atendimentos sinalizados como aguardando aprovacao: " + aprovacoesSinalizadas);
-        System.out.println("Aprovados / recusados: nao disponivel (sem controle de aprovacao).");
+        System.out.println("Atendimentos sinalizados como aguardando aprovação: " + aprovacoesSinalizadas);
+        System.out.println("Aprovados / recusados: Não Disponível (sem controle de aprovação).");
 
-        System.out.println("\n--- FUNCIONARIOS ---");
+        System.out.println("\n--- FUNCIONÁRIOS ---");
         boolean algumFuncionario = false;
         for (int i = 0; i < totalFuncionarios; i++) {
             int ativos = contarServicosAtivos(nomesFuncionarios[i]);
-            System.out.println(nomesFuncionarios[i] + " - " + ativos + " servico(s) ativo(s)");
+            System.out.println(nomesFuncionarios[i] + " - " + ativos + " Serviço(s) Ativo(s)");
             algumFuncionario = true;
         }
         // Inclui os responsaveis dos servicos ainda nao cadastrados no menu Funcionarios.
@@ -311,34 +316,34 @@ public class menu {
                 if (responsavel.equalsIgnoreCase(funcionariosServicos[j])) listado = true;
             }
             if (!listado) {
-                System.out.println(responsavel + " - " + contarServicosAtivos(responsavel) + " servico(s) ativo(s)");
+                System.out.println(responsavel + " - " + contarServicosAtivos(responsavel) + " Serviço(s) Ativo(s)");
                 algumFuncionario = true;
             }
         }
-        if (!algumFuncionario) System.out.println("Nenhum funcionario ou responsavel registrado.");
+        if (!algumFuncionario) System.out.println("Nenhum funcionário ou responsável registrado.");
 
         System.out.println("\n--- AGENDA DO DIA ---");
-        System.out.println("Agenda ainda nao cadastrada neste sistema.");
+        System.out.println("Agenda ainda não cadastrada neste sistema.");
 
-        System.out.println("\n--- MOVIMENTACOES RECENTES ---");
+        System.out.println("\n--- MOVIMENTAÇÕES RECENTES ---");
         if (totalAtendimentos == 0 && quantidadeServicos == 0) {
-            System.out.println("Nenhum atendimento ou servico registrado.");
+            System.out.println("Nenhum atendimento ou serviço registrado.");
         } else {
             // Ultimos cadastros em cada categoria; nao e um log cronologico completo.
             if (totalAtendimentos > 0) {
                 int a = totalAtendimentos - 1;
-                System.out.println("Ultimo atendimento: " + placasAtendimento[a] + " - " + problemas[a]);
+                System.out.println("Último atendimento: " + placasAtendimento[a] + " - " + problemas[a]);
             }
             if (quantidadeServicos > 0) {
                 int s = quantidadeServicos - 1;
-                System.out.println("Ultimo servico: " + descricaoServicos[s]
+                System.out.println("Último serviço: " + descricaoServicos[s]
                         + " (atendimento " + numeroAtendimento[s] + ")");
             }
         }
 
-        System.out.println("\n--- DESEMPENHO DO MES ---");
-        System.out.println("Atendimentos concluidos no mes: nao disponivel (sem data de conclusao).");
-        System.out.println("Media de tempo por atendimento: nao disponivel (sem data de conclusao).");
+        System.out.println("\n--- DESEMPENHO DO MÊS ---");
+        System.out.println("Atendimentos concluídos no mês: Não Disponível (sem data de conclusão).");
+        System.out.println("Média de tempo por atendimento: Não Disponível (sem data de conclusão).");
         System.out.println("======================================");
     }
 
@@ -351,8 +356,8 @@ public class menu {
                 if (posicaoAtendimento >= 0 && posicaoAtendimento < totalAtendimentos) {
                     String situacao = status[posicaoAtendimento] == null
                             ? "" : status[posicaoAtendimento].toLowerCase(java.util.Locale.ROOT);
-                    if (!situacao.contains("entregue") && !situacao.contains("conclu")
-                            && !situacao.contains("finaliz") && !situacao.contains("cancelad")) {
+                    if (!situacao.contains("Entregue!") && !situacao.contains("Concluído!")
+                            && !situacao.contains("Finalizado!") && !situacao.contains("Cancelado!")) {
                         total++;
                     }
                 }
@@ -364,33 +369,28 @@ public class menu {
     public static void menuFuncionario(Scanner usuario) {
         boolean sair = false;
         while (!sair) {
-            System.out.println("\n--Menu do Funcionario--\n");
-            System.out.println("1. Meu painel");
-            System.out.println("2. Meus servicos");
+            System.out.println("\n--Menu do Funcionário--\n");
+            System.out.println("1. Meu Perfil");
+            System.out.println("2. Meus Serviços");
             System.out.println("3. Atendimentos");
-            System.out.println("4. Meu historico");
-            System.out.println("5. Meu perfil");
+            System.out.println("4. Meu Histórico");
             System.out.println("0. Sair");
             System.out.print("Escolha uma opcao: ");
             int opcao = lerInt(usuario);
 
-            if (opcao == 1) {
-                System.out.println("Voce esta em seu painel");
-            } else if (opcao == 2) {
-                              System.out.println("CADE OSSS CODIGOSSSSSSSSSSSSSSSSSSSSSSSSS");
-
-
+            if (opcao == 2) {
+                menuServicos(usuario);
+            } else if (opcao == 1) {
+                verPerfilFuncionario();
             } else if (opcao == 3) {
                 menuAtendimentosFuncionario(usuario);
             } else if (opcao == 4) {
                 historicoFuncionario(funcionarioLogado);
-            } else if (opcao == 5) {
-                System.out.println("Aqui esta seu perfil");
-            } else if (opcao == 0) {
+            }  else if (opcao == 0) {
                 sair = true;
-                System.out.println("Programa encerrado com sucesso. Ate logo!");
+                System.out.println("Programa encerrado com sucesso. Até logo!");
             } else {
-                System.out.println("Opcao invalida!");
+                System.out.println("Opção Inválida!");
             }
         }
     }
@@ -400,13 +400,13 @@ public class menu {
     static void menuAtendimentosFuncionario(Scanner sc) {
         int opcao;
         do {
-            System.out.println("\n=== ATENDIMENTOS - FUNCIONARIO ===");
-            System.out.println("1 - Listar atendimentos");
-            System.out.println("2 - Consultar detalhes");
-            System.out.println("3 - Buscar por placa");
-            System.out.println("4 - Atualizar status");
-            System.out.println("5 - Registrar observacao");
-            System.out.println("6 - Solicitar peca");
+            System.out.println("\n=== ATENDIMENTOS - FUNCIONÁRIO ===");
+            System.out.println("1 - Listar Atendimentos");
+            System.out.println("2 - Consultar Detalhes");
+            System.out.println("3 - Buscar por Placa");
+            System.out.println("4 - Atualizar Status");
+            System.out.println("5 - Registrar Observação");
+            System.out.println("6 - Solicitar Peça");
             System.out.println("0 - Voltar");
             System.out.print("Escolha: ");
             opcao = lerInt(sc);
@@ -416,13 +416,13 @@ public class menu {
             else if (opcao == 4) atualizarStatus(sc);
             else if (opcao == 5) registrarObservacao(sc);
             else if (opcao == 6) solicitarPeca(sc);
-            else if (opcao != 0) System.out.println("Opcao invalida!");
+            else if (opcao != 0) System.out.println("Opção Inválida!");
         } while (opcao != 0);
     }
 
     static void listarAtendimentos() {
         if (totalAtendimentos == 0) {
-            System.out.println("Nenhum atendimento registrado!");
+            System.out.println("Nenhum Atendimento registrado!");
         } else {
             for (int i = 0; i < totalAtendimentos; i++) {
                 mostrarResumo(i);
@@ -434,8 +434,8 @@ public class menu {
     static void mostrarResumo(int i) {
         System.out.println("\nAtendimento " + (i + 1));
         System.out.println("Placa: " + placasAtendimento[i]);
-        System.out.println("Data de entrada: " + datas[i]);
-        System.out.println("Problema relatado: " + problemas[i]);
+        System.out.println("Data de Entrada: " + datas[i]);
+        System.out.println("Problema Relatado: " + problemas[i]);
         System.out.println("Status: " + status[i]);
     }
 
@@ -447,7 +447,7 @@ public class menu {
         boolean achouVeiculo = false;
         for (int v = 0; v < totalVeiculos; v++) {
             if (placasVeiculo[v].equalsIgnoreCase(placasAtendimento[i])) {
-                System.out.println("\n-- Veiculo --");
+                System.out.println("\n-- Veículo --");
                 System.out.println("Marca: " + marcas[v]);
                 System.out.println("Modelo: " + modelos[v]);
                 System.out.println("Ano: " + anos[v]);
@@ -456,21 +456,21 @@ public class menu {
                 achouVeiculo = true;
             }
         }
-        if (!achouVeiculo) System.out.println("\nVeiculo nao encontrado no cadastro de veiculos.");
-        System.out.println("\n-- Servicos --");
+        if (!achouVeiculo) System.out.println("\nVeículo não encontrado no cadastro de Veículos.");
+        System.out.println("\n-- Serviços --");
         boolean achouServico = false;
         for (int s = 0; s < quantidadeServicos; s++) {
             if (numeroAtendimento[s] == numero) {
-                System.out.println("Servico: " + descricaoServicos[s]);
+                System.out.println("Serviço: " + descricaoServicos[s]);
                 achouServico = true;
             }
         }
-        if (!achouServico) System.out.println("Nenhum servico cadastrado.");
-        System.out.println("\n-- Pecas --");
+        if (!achouServico) System.out.println("Nenhum Serviço cadastrado.");
+        System.out.println("\n-- Peças --");
         listarPecasDoAtendimento(numero, false);
-        System.out.println("\n-- Observacoes --");
+        System.out.println("\n-- Observações --");
         if (totalObservacoes[i] == 0) {
-            System.out.println("Nenhuma observacao registrada.");
+            System.out.println("Nenhuma Observação registrada.");
         } else {
             for (int o = 0; o < totalObservacoes[i]; o++) {
                 System.out.println((o + 1) + " - " + observacoes[i][o]);
@@ -479,7 +479,7 @@ public class menu {
     }
 
     static void buscarPorPlaca(Scanner sc) {
-        System.out.print("Digite a placa do veiculo: ");
+        System.out.print("Digite a Placa do Veículo: ");
         String placa = sc.nextLine().trim();
         boolean encontrou = false;
         for (int i = 0; i < totalAtendimentos; i++) {
@@ -488,7 +488,7 @@ public class menu {
                 encontrou = true;
             }
         }
-        if (!encontrou) System.out.println("Nenhum atendimento encontrado para essa placa!");
+        if (!encontrou) System.out.println("Nenhum Atendimento encontrado para essa Placa!");
     }
 
     static void atualizarStatus(Scanner sc) {
@@ -496,25 +496,25 @@ public class menu {
         if (numero == 0) return;
         int i = numero - 1;
         if (status[i].equals("Entregue")) {
-            System.out.println("Atendimento ja entregue. So o chefe pode alterar.");
+            System.out.println("Atendimento já entregue.\n Somente o Administrador pode alterar.");
             return;
         }
         if (temPendente(numero)) {
-            System.out.println("Esse atendimento tem peca pendente. O status volta sozinho quando o chefe marcar a peca como recebida.");
+            System.out.println("Esse Atendimento tem peça pendente. O status volta sozinho quando o Administrador marcar a Peça como recebida.");
             return;
         }
-        System.out.println("Status atual: " + status[i]);
-        System.out.println("1 - Em manutencao");
+        System.out.println("Status Atual: " + status[i]);
+        System.out.println("1 - Em Manutenção");
         System.out.println("2 - Em teste");
-        System.out.println("3 - Pronto para entrega");
+        System.out.println("3 - Pronto para Entregar");
         System.out.println("0 - Cancelar");
         System.out.print("Escolha: ");
         int opcao = lerInt(sc);
-        if (opcao == 1) status[i] = "Em manutencao";
+        if (opcao == 1) status[i] = "Em Manutenção";
         else if (opcao == 2) status[i] = "Em teste";
-        else if (opcao == 3) status[i] = "Pronto para entrega";
-        else if (opcao == 0) { System.out.println("Alteracao cancelada."); return; }
-        else { System.out.println("Opcao invalida!"); return; }
+        else if (opcao == 3) status[i] = "Pronto para Entregar";
+        else if (opcao == 0) { System.out.println("Alteração Cancelada."); return; }
+        else { System.out.println("Opção Inválida!"); return; }
         System.out.println("Status atualizado para: " + status[i]);
     }
 
@@ -523,18 +523,18 @@ public class menu {
         if (numero == 0) return;
         int i = numero - 1;
         if (totalObservacoes[i] >= 10) {
-            System.out.println("Limite de observacoes desse atendimento atingido!");
+            System.out.println("Limite de observações desse atendimento atingido!");
             return;
         }
         System.out.print("Observacao: ");
         String texto = sc.nextLine();
         if (texto.isBlank()) {
-            System.out.println("Observacao vazia. Nada foi salvo.");
+            System.out.println("Observação vazia. Nada foi salvo.");
             return;
         }
         observacoes[i][totalObservacoes[i]] = texto;
         totalObservacoes[i]++;
-        System.out.println("Observacao registrada!");
+        System.out.println("Observação registrada!");
     }
 
     static void solicitarPeca(Scanner sc) {
@@ -551,7 +551,7 @@ public class menu {
         System.out.print("Numero do atendimento: ");
         int numero = lerInt(sc);
         if (numero < 1 || numero > totalAtendimentos) {
-            System.out.println("Atendimento nao existe!");
+            System.out.println("Atendimento não existe!");
             return 0;
         }
         return numero;
@@ -562,9 +562,9 @@ public class menu {
         int opcao = -1;
         while (opcao != 0) {
             System.out.println("\n=== CLIENTES - OFICINA ===");
-            System.out.println("1 - Cadastrar cliente");
-            System.out.println("2 - Listar clientes");
-            System.out.println("3 - Buscar cliente");
+            System.out.println("1 - Cadastrar Cliente");
+            System.out.println("2 - Listar Clientes");
+            System.out.println("3 - Buscar Cliente");
             System.out.println("0 - Voltar");
             System.out.print("Escolha: ");
             opcao = lerInt(sc);
@@ -587,17 +587,17 @@ public class menu {
                         System.out.println("Cliente cadastrado!");
                     }
                 } else {
-                    System.out.println("Limite de clientes atingido!");
+                    System.out.println("Limite de Clientes atingido!");
                 }
             } else if (opcao == 2) {
                 if (totalClientes == 0) {
-                    System.out.println("Nenhum cliente cadastrado!");
+                    System.out.println("Nenhum Cliente cadastrado!");
                 } else {
                     for (int i = 0; i < totalClientes; i++) {
                         System.out.println("\nCliente " + (i + 1));
                         System.out.println("Nome: " + nomes[i]);
                         System.out.println("Telefone: " + telefones[i]);
-                        System.out.println("Endereco: " + enderecos[i]);
+                        System.out.println("Endereço: " + enderecos[i]);
                     }
                 }
             } else if (opcao == 3) {
@@ -608,17 +608,17 @@ public class menu {
                     if (nomes[i].equalsIgnoreCase(busca)) {
                         System.out.println("Nome: " + nomes[i]);
                         System.out.println("Telefone: " + telefones[i]);
-                        System.out.println("Endereco: " + enderecos[i]);
+                        System.out.println("Endereço: " + enderecos[i]);
                         encontrado = true;
                     }
                 }
                 if (!encontrado) {
-                    System.out.println("Cliente nao encontrado!");
+                    System.out.println("Cliente não Encontrado!");
                 }
             } else if (opcao == 0) {
-                System.out.println("Voltando ao menu...");
+                System.out.println("Voltando ao Menu...");
             } else {
-                System.out.println("Opcao invalida!");
+                System.out.println("Opcao Inválida!");
             }
         }
     }
@@ -626,36 +626,36 @@ public class menu {
     // ==================== ATENDIMENTOS ====================
     public static void registrarAtendimento(Scanner sc) {
         if (totalAtendimentos < 100) {
-            System.out.print("Placa do veiculo: ");
+            System.out.print("Placa do Veículo: ");
             String placa = sc.nextLine();
-            System.out.print("Data de entrada (dd/mm/aaaa): ");
+            System.out.print("Data de Entrada (dd/mm/aaaa): ");
             String data = sc.nextLine();
-            System.out.print("Problema relatado: ");
+            System.out.print("Problema Relatado: ");
             String problema = sc.nextLine();
             if (placa.isBlank() || data.isBlank() || problema.isBlank()) {
-                System.out.println("Preencha todos os campos!");
+                System.out.println("Preencha Todos os Campos!");
             } else {
                 placasAtendimento[totalAtendimentos] = placa;
                 datas[totalAtendimentos] = data;
                 problemas[totalAtendimentos] = problema;
                 status[totalAtendimentos] = statusInicial;
                 totalAtendimentos++;
-                System.out.println("Atendimento numero " + totalAtendimentos + " registrado!");
+                System.out.println("Atendimento Número " + totalAtendimentos + " Registrado!");
             }
         } else {
-            System.out.println("Limite de atendimentos atingido!");
+            System.out.println("Limite de Atendimentos Atingido!");
         }
     }
 
     public static void consultarAtendimentos() {
         if (totalAtendimentos == 0) {
-            System.out.println("Nenhum atendimento registrado!");
+            System.out.println("Nenhum Atendimento Registrado!");
         } else {
             for (int i = 0; i < totalAtendimentos; i++) {
                 System.out.println("\nAtendimento " + (i + 1));
                 System.out.println("Placa: " + placasAtendimento[i]);
-                System.out.println("Data de entrada: " + datas[i]);
-                System.out.println("Problema relatado: " + problemas[i]);
+                System.out.println("Data de Entrada: " + datas[i]);
+                System.out.println("Problema Relatado: " + problemas[i]);
                 System.out.println("Status: " + status[i]);
                 listarPecasDoAtendimento(i + 1, true);
             }
@@ -666,8 +666,8 @@ public class menu {
         int opcao = -1;
         while (opcao != 0) {
             System.out.println("\n=== GERENCIAR ATENDIMENTOS ===");
-            System.out.println("1 - Registrar atendimento");
-            System.out.println("2 - Consultar atendimentos");
+            System.out.println("1 - Registrar Atendimento");
+            System.out.println("2 - Consultar Atendimentos");
             System.out.println("0 - Voltar");
             System.out.print("Escolha: ");
             opcao = lerInt(sc);
@@ -676,9 +676,9 @@ public class menu {
             } else if (opcao == 2) {
                 consultarAtendimentos();
             } else if (opcao == 0) {
-                System.out.println("Voltando ao menu...");
+                System.out.println("Voltando ao Menu...");
             } else {
-                System.out.println("Opcao invalida!");
+                System.out.println("Opcao Inválida!");
             }
         }
     }
@@ -688,8 +688,8 @@ public class menu {
         int opcao;
         do {
             System.out.println("\n=== SERVICOS DALL CAR ===");
-            System.out.println("1 - Cadastrar servicos");
-            System.out.println("2 - Consultar atendimento");
+            System.out.println("1 - Cadastrar Serviços");
+            System.out.println("2 - Consultar Atendimento");
             System.out.println("0 - Voltar");
             System.out.print("Opcao: ");
             opcao = lerInt(tec);
@@ -698,60 +698,60 @@ public class menu {
                 case 1:
                     if (quantidadeServicos < MAX_SERVICOS) {
                         int posicao = quantidadeServicos;
-                        System.out.print("N do atendimento: ");
+                        System.out.print("N* do Atendimento: ");
                         int numero = lerInt(tec);
                         if (numero < 1 || numero > totalAtendimentos) {
-                            System.out.println("Atendimento nao existe. Registre o atendimento primeiro.");
+                            System.out.println("Atendimento Não existe. Registre o Atendimento primeiro.");
                             break;
                         }
                         if ("Entregue".equals(status[numero - 1])) {
-                            System.out.println("Atendimento ja entregue.");
+                            System.out.println("Atendimento já entregue.");
                             break;
                         }
                         numeroAtendimento[posicao] = numero;
-                        System.out.print("Descricao do servico: ");
+                        System.out.print("Descrição do Serviço: ");
                         String descricao = tec.nextLine();
                         if (descricao.isBlank()) {
-                            System.out.println("Descricao obrigatoria. Cadastro cancelado.");
+                            System.out.println("Descrição Obrigatória. Cadastro Cancelado.");
                             break;
                         }
                         descricaoServicos[posicao] = descricao;
                         System.out.print("Valor da mao de obra: R$ ");
                         double valorMaoObra = lerDouble(tec);
                         if (valorMaoObra < 0 || !Double.isFinite(valorMaoObra)) {
-                            System.out.println("Valor invalido. Cadastro cancelado.");
+                            System.out.println("Valor Inválido. Cadastro Cancelado.");
                             break;
                         }
                         maoObra[posicao] = valorMaoObra;
-                        System.out.print("Quantidade de pecas (0 a 10): ");
+                        System.out.print("Quantidade de Peças (0 a 10): ");
                         int qtd = lerInt(tec);
                         if (qtd < 0 || qtd > MAX_PECAS) {
-                            System.out.println("Quantidade invalida. Cadastro cancelado.");
+                            System.out.println("Quantidade Inválida. Cadastro Cancelado.");
                             break;
                         }
                         if (totalPecas + qtd > LIMITE) {
-                            System.out.println("Limite de pecas atingido!");
+                            System.out.println("Limite de Peças Atingido!");
                             break;
                         }
                         quantidadePecas[posicao] = qtd;
                         double somaPecas = 0;
                         boolean cadastroValido = true;
                         for (int p = 0; p < qtd; p++) {
-                            System.out.println("\nPeca " + (p + 1));
-                            System.out.print("Descricao: ");
+                            System.out.println("\nPeça " + (p + 1));
+                            System.out.print("Descrição: ");
                             descricaoPeca[posicao][p] = tec.nextLine();
                             System.out.print("Valor: R$ ");
                             valorPeca[posicao][p] = lerDouble(tec);
                             if (descricaoPeca[posicao][p].isBlank() ||
                                 valorPeca[posicao][p] < 0 || !Double.isFinite(valorPeca[posicao][p])) {
-                                System.out.println("Dados da peca invalidos. Cadastro cancelado.");
+                                System.out.println("Dados da Peça Inválidos. Cadastro Cancelado.");
                                 cadastroValido = false;
                                 break;
                             }
-                            System.out.print("A peca esta disponivel? (S/N): ");
+                            System.out.print("A Peça está Disponível? (S/N): ");
                             String resposta = tec.nextLine();
                             if (resposta.equalsIgnoreCase("S")) {
-                                statusPeca[posicao][p] = "Disponivel";
+                                statusPeca[posicao][p] = "Disponível";
                             } else {
                                 statusPeca[posicao][p] = "Aguardando";
                             }
@@ -766,10 +766,10 @@ public class menu {
                         if (!funcionarioLogado.isBlank()) {
                             responsavel = funcionarioLogado;
                         } else {
-                            System.out.print("Funcionario responsavel pelo servico: ");
+                            System.out.print("Funcionário responsavel pelo serviço: ");
                             responsavel = tec.nextLine().trim();
                             if (responsavel.isBlank()) {
-                                System.out.println("Funcionario obrigatorio. Cadastro cancelado.");
+                                System.out.println("Funcionário obrigatório. Cadastro cancelado.");
                                 break;
                             }
                         }
@@ -778,12 +778,12 @@ public class menu {
                         quantidadeServicos++;
                         for (int p = 0; p < qtd; p++) {
                             registrarPecaDoServico(descricaoPeca[posicao][p], valorPeca[posicao][p],
-                                    "Disponivel".equals(statusPeca[posicao][p]), numero, posicao, p);
+                                    "Disponível".equals(statusPeca[posicao][p]), numero, posicao, p);
                         }
-                        System.out.println("\nServico cadastrado!");
-                        System.out.printf("Total do servico: R$ %.2f%n", totalServico[posicao]);
+                        System.out.println("\nServiço cadastrado!");
+                        System.out.printf("Total do serviço: R$ %.2f%n", totalServico[posicao]);
                     } else {
-                        System.out.println("Limite de servicos atingido!");
+                        System.out.println("Limite de serviços atingido!");
                     }
                     break;
 
@@ -795,22 +795,22 @@ public class menu {
                     for (int i = 0; i < quantidadeServicos; i++) {
                         if (numeroAtendimento[i] == atendimentoBusca) {
                             encontrou = true;
-                            System.out.println("\nServico: " + descricaoServicos[i]);
-                            System.out.println("Funcionario responsavel: " + funcionariosServicos[i]);
-                            System.out.printf("Mao de obra: R$ %.2f%n", maoObra[i]);
+                            System.out.println("\nServiço: " + descricaoServicos[i]);
+                            System.out.println("Funcionário responsável: " + funcionariosServicos[i]);
+                            System.out.printf("Mão de obra: R$ %.2f%n", maoObra[i]);
                             for (int p = 0; p < quantidadePecas[i]; p++) {
-                                System.out.println("Peca: " + descricaoPeca[i][p]);
+                                System.out.println("Peça: " + descricaoPeca[i][p]);
                                 System.out.printf("Valor: R$ %.2f%n", valorPeca[i][p]);
-                                System.out.println("Situacao: " + statusPeca[i][p]);
+                                System.out.println("Situação: " + statusPeca[i][p]);
                             }
-                            System.out.printf("Total do servico: R$ %.2f%n", totalServico[i]);
+                            System.out.printf("Total do serviço: R$ %.2f%n", totalServico[i]);
                             totalAtendimento += totalServico[i];
                         }
                     }
                     if (encontrou) {
                         System.out.printf("\nTotal do atendimento: R$ %.2f%n", totalAtendimento);
                     } else {
-                        System.out.println("Nenhum servico encontrado para esse atendimento.");
+                        System.out.println("Nenhum serviço encontrado para esse atendimento.");
                     }
                     break;
 
@@ -828,7 +828,7 @@ public class menu {
         boolean encontrado = false;
 
         System.out.println("\n=== MEU HISTORICO ===");
-        System.out.println("Funcionario: " + nomeFuncionario);
+        System.out.println("Funcionário: " + nomeFuncionario);
 
         for (int i = 0; i < quantidadeServicos; i++) {
             if (funcionariosServicos[i] != null &&
@@ -845,18 +845,18 @@ public class menu {
                 encontrado = true;
 
                 System.out.println("\n----------------------------");
-                System.out.println("Servico: " + descricaoServicos[i]);
+                System.out.println("Serviço: " + descricaoServicos[i]);
                 System.out.println("Atendimento: " + atendimento);
                 System.out.println("Data: " + datas[posicao]);
                 System.out.println("Placa: " + placasAtendimento[posicao]);
                 System.out.println("Problema: " + problemas[posicao]);
                 System.out.println("Status: " + status[posicao]);
-                System.out.printf("Valor do servico: R$ %.2f%n", totalServico[i]);
+                System.out.printf("Valor do serviço: R$ %.2f%n", totalServico[i]);
 
                 for (int v = 0; v < totalVeiculos; v++) {
                     if (placasVeiculo[v] != null &&
                             placasVeiculo[v].equalsIgnoreCase(placasAtendimento[posicao])) {
-                        System.out.println("Veiculo: " + marcas[v] + " " + modelos[v]);
+                        System.out.println("Veículo: " + marcas[v] + " " + modelos[v]);
                         System.out.println("Ano: " + anos[v]);
                         break;
                     }
@@ -865,7 +865,7 @@ public class menu {
         }
 
         if (!encontrado) {
-            System.out.println("\nNenhum servico encontrado para este funcionario.");
+            System.out.println("\nNenhum serviço encontrado para este funcionário.");
         }
 
         System.out.println("----------------------------");
@@ -876,18 +876,18 @@ public class menu {
         int opcao = -1;
         while (opcao != 0) {
             System.out.println("\n=== VEICULOS - OFICINA ===");
-            System.out.println("1 - Consultar veiculos");
-            System.out.println("2 - Cadastrar veiculo");
+            System.out.println("1 - Consultar Veículos");
+            System.out.println("2 - Cadastrar Veículo");
             System.out.println("0 - Voltar");
             System.out.print("Comando: ");
             opcao = lerInt(enter);
 
             if (opcao == 1) {
                 if (totalVeiculos == 0) {
-                    System.out.println("Nenhum veiculo cadastrado!");
+                    System.out.println("Nenhum Veículo cadastrado!");
                 } else {
                     for (int i = 0; i < totalVeiculos; i++) {
-                        System.out.println("\nVeiculo " + (i + 1));
+                        System.out.println("\nVeículo " + (i + 1));
                         System.out.println("Placa: " + placasVeiculo[i]);
                         System.out.println("Cliente: " + donos[i]);
                         System.out.println("Modelo: " + modelos[i]);
@@ -898,29 +898,29 @@ public class menu {
                 }
             } else if (opcao == 2) {
                 if (totalVeiculos >= 100) {
-                    System.out.println("Limite de veiculos atingido!");
+                    System.out.println("Limite de veículos atingido!");
                     continue;
                 }
                 int i = totalVeiculos;
-                System.out.print("Cadastre a placa do veiculo: ");
+                System.out.print("Cadastre a placa do veículo: ");
                 String placa = enter.nextLine();
-                System.out.print("Cadastre o modelo do veiculo: ");
+                System.out.print("Cadastre o modelo do veículo: ");
                 String modelo = enter.nextLine();
-                System.out.print("Cadastre a marca do veiculo: ");
+                System.out.print("Cadastre a marca do veículo: ");
                 String marca = enter.nextLine();
-                System.out.print("Cadastre a quilometragem do veiculo: ");
+                System.out.print("Cadastre a quilometragem do veículo: ");
                 int km = lerInt(enter);
-                System.out.print("Cadastre o ano do veiculo: ");
+                System.out.print("Cadastre o ano do veículo: ");
                 int ano = lerInt(enter);
                 while (ano < 1886 || ano > 9999) {
-                    System.out.print("Ano invalido! Insira novamente: ");
+                    System.out.print("Ano inválido! Insira novamente: ");
                     ano = lerInt(enter);
                 }
-                System.out.print("Cadastre o dono do veiculo: ");
+                System.out.print("Cadastre o dono do veículo: ");
                 String dono = enter.nextLine();
 
                 if (placa.isBlank() || modelo.isBlank() || marca.isBlank() || dono.isBlank() || km < 0) {
-                    System.out.println("Dados invalidos! Cadastro cancelado.");
+                    System.out.println("Dados inválidos! Cadastro cancelado.");
                     continue;
                 }
                 // O dono deve existir no cadastro de clientes.
@@ -933,7 +933,7 @@ public class menu {
                     }
                 }
                 if (!clienteExiste) {
-                    System.out.println("Cliente nao cadastrado! Cadastre-o no menu Clientes primeiro.");
+                    System.out.println("Cliente não cadastrado! Cadastre-o no menu Clientes primeiro.");
                     continue;
                 }
                 placasVeiculo[i] = placa;
@@ -943,11 +943,11 @@ public class menu {
                 anos[i] = ano;
                 donos[i] = dono;
                 totalVeiculos++;
-                System.out.println("Veiculo cadastrado!");
+                System.out.println("Veículo Cadastrado!");
             } else if (opcao == 0) {
                 System.out.println("Voltando ao menu...");
             } else {
-                System.out.println("Opcao invalida!");
+                System.out.println("Opção Inválida!");
             }
         }
     }
@@ -957,10 +957,10 @@ public class menu {
         int opcao = -1;
         while (opcao != 0) {
             System.out.println("\n=== GERENCIAR FUNCIONARIOS ===");
-            System.out.println("1 - Cadastrar funcionario");
-            System.out.println("2 - Listar funcionarios");
-            System.out.println("3 - Buscar funcionario");
-            System.out.println("4 - Alterar situacao do funcionario");
+            System.out.println("1 - Cadastrar Funcionário");
+            System.out.println("2 - Listar Funcionários");
+            System.out.println("3 - Buscar Funcionário");
+            System.out.println("4 - Alterar situação do Funcionário");
             System.out.println("0 - Voltar");
             System.out.print("Escolha: ");
             opcao = lerInt(sc);
@@ -981,17 +981,17 @@ public class menu {
                         cargosFuncionarios[totalFuncionarios] = cargo;
                         situacoesFuncionarios[totalFuncionarios] = "Ativo";
                         totalFuncionarios++;
-                        System.out.println("Funcionario cadastrado!");
+                        System.out.println("Funcionário Cadastrado!");
                     }
                 } else {
-                    System.out.println("Limite de funcionarios atingido!");
+                    System.out.println("Limite de Funcionários atingido!");
                 }
             } else if (opcao == 2) {
                 if (totalFuncionarios == 0) {
-                    System.out.println("Nenhum funcionario cadastrado!");
+                    System.out.println("Nenhum Funcionário cadastrado!");
                 } else {
                     for (int i = 0; i < totalFuncionarios; i++) {
-                        System.out.println("\nFuncionario " + (i + 1));
+                        System.out.println("\nFuncionário " + (i + 1));
                         System.out.println("Nome: " + nomesFuncionarios[i]);
                         System.out.println("Telefone: " + telefonesFuncionarios[i]);
                         System.out.println("Cargo: " + cargosFuncionarios[i]);
@@ -1004,7 +1004,7 @@ public class menu {
                 boolean encontrado = false;
                 for (int i = 0; i < totalFuncionarios; i++) {
                     if (nomesFuncionarios[i].equalsIgnoreCase(busca)) {
-                        System.out.println("\nFuncionario " + (i + 1));
+                        System.out.println("\nFuncionário " + (i + 1));
                         System.out.println("Nome: " + nomesFuncionarios[i]);
                         System.out.println("Telefone: " + telefonesFuncionarios[i]);
                         System.out.println("Cargo: " + cargosFuncionarios[i]);
@@ -1013,34 +1013,34 @@ public class menu {
                     }
                 }
                 if (!encontrado) {
-                    System.out.println("Funcionario nao encontrado!");
+                    System.out.println("Funcionário não encontrado!");
                 }
             } else if (opcao == 4) {
-                System.out.print("Numero do funcionario na lista: ");
+                System.out.print("Numero do Funcionário na lista: ");
                 int numero = lerInt(sc);
                 if (numero < 1 || numero > totalFuncionarios) {
-                    System.out.println("Funcionario nao encontrado!");
+                    System.out.println("Funcionário não encontrado!");
                 } else {
                     int i = numero - 1;
-                    System.out.println("Funcionario: " + nomesFuncionarios[i]);
+                    System.out.println("Funcionário: " + nomesFuncionarios[i]);
                     System.out.println("1 - Ativo");
                     System.out.println("2 - Inativo");
                     System.out.print("Escolha: ");
                     int situacao = lerInt(sc);
                     if (situacao == 1) {
                         situacoesFuncionarios[i] = "Ativo";
-                        System.out.println("Situacao atualizada!");
+                        System.out.println("Situação Atualizada!");
                     } else if (situacao == 2) {
                         situacoesFuncionarios[i] = "Inativo";
-                        System.out.println("Situacao atualizada!");
+                        System.out.println("Situação Atualizada!");
                     } else {
-                        System.out.println("Opcao invalida!");
+                        System.out.println("Opção Inválida!");
                     }
                 }
             } else if (opcao == 0) {
-                System.out.println("Voltando ao menu do administrador...");
+                System.out.println("Voltando ao menu do Administrador...");
             } else {
-                System.out.println("Opcao invalida!");
+                System.out.println("Opção Inválida!");
             }
         }
     }
@@ -1050,10 +1050,10 @@ public class menu {
         int opcao = -1;
         while (opcao != 0) {
             System.out.println("\n=== HISTORICO E RELATORIOS ===");
-            System.out.println("1 - Resumo geral da oficina");
-            System.out.println("2 - Historico dos atendimentos");
-            System.out.println("3 - Relatorio de servicos e valores");
-            System.out.println("4 - Consultar historico por placa");
+            System.out.println("1 - Resumo Geral da Oficina");
+            System.out.println("2 - Histórico dos Atendimentos");
+            System.out.println("3 - Relatório de Serviços e Valores");
+            System.out.println("4 - Consultar Histórico por Placa");
             System.out.println("0 - Voltar");
             System.out.print("Escolha: ");
             opcao = lerInt(sc);
@@ -1070,13 +1070,13 @@ public class menu {
                     valorTotal += totalServico[i];
                 }
                 System.out.println("\n=== RESUMO GERAL ===");
-                System.out.println("Clientes cadastrados: " + totalClientes);
-                System.out.println("Veiculos cadastrados: " + totalVeiculos);
-                System.out.println("Funcionarios cadastrados: " + totalFuncionarios);
-                System.out.println("Funcionarios ativos: " + ativos);
-                System.out.println("Atendimentos registrados: " + totalAtendimentos);
-                System.out.println("Servicos cadastrados: " + quantidadeServicos);
-                System.out.printf("Soma dos servicos orcados: R$ %.2f%n", valorTotal);
+                System.out.println("Clientes Cadastrados: " + totalClientes);
+                System.out.println("Veículos Cadastrados: " + totalVeiculos);
+                System.out.println("Funcionários Cadastrados: " + totalFuncionarios);
+                System.out.println("Funcionários Ativos: " + ativos);
+                System.out.println("Atendimentos Registrados: " + totalAtendimentos);
+                System.out.println("Serviços Cadastrados: " + quantidadeServicos);
+                System.out.printf("Soma dos Serviços Orçados: R$ %.2f%n", valorTotal);
            
 
             } else if (opcao == 2) {
@@ -1088,30 +1088,30 @@ public class menu {
                         System.out.println("Placa: " + placasAtendimento[i]);
                         System.out.println("Data de entrada: " + datas[i]);
                         System.out.println("Problema: " + problemas[i]);
-                        System.out.println("Situacao: " + status[i]);
+                        System.out.println("Situação: " + status[i]);
                     }
                 }
 
             } else if (opcao == 3) {
                 if (quantidadeServicos == 0) {
-                    System.out.println("Nenhum servico cadastrado!");
+                    System.out.println("Nenhum Serviço Cadastrado!");
                 } else {
                     double valorTotal = 0;
                     for (int i = 0; i < quantidadeServicos; i++) {
-                        System.out.println("\nServico " + (i + 1));
+                        System.out.println("\nServiço " + (i + 1));
                         System.out.println("Atendimento: " + numeroAtendimento[i]);
-                        System.out.println("Descricao: " + descricaoServicos[i]);
-                        System.out.printf("Mao de obra: R$ %.2f%n", maoObra[i]);
-                        System.out.println("Quantidade de pecas: " + quantidadePecas[i]);
-                        System.out.printf("Total do servico: R$ %.2f%n", totalServico[i]);
+                        System.out.println("Descrição: " + descricaoServicos[i]);
+                        System.out.printf("Mao de Obra: R$ %.2f%n", maoObra[i]);
+                        System.out.println("Quantidade de Peças: " + quantidadePecas[i]);
+                        System.out.printf("Total do Serviço: R$ %.2f%n", totalServico[i]);
                         valorTotal += totalServico[i];
                     }
-                    System.out.printf("\nTOTAL ORCADO: R$ %.2f%n", valorTotal);
+                    System.out.printf("\nTOTAL ORÇADO: R$ %.2f%n", valorTotal);
                    
                 }
 
             } else if (opcao == 4) {
-                System.out.print("Digite a placa do veiculo: ");
+                System.out.print("Digite a Placa do Veículo: ");
                 String placaBusca = sc.nextLine().trim();
                 boolean encontrado = false;
                 double valorTotal = 0;
@@ -1122,10 +1122,10 @@ public class menu {
                         System.out.println("\nAtendimento " + numero);
                         System.out.println("Data: " + datas[i]);
                         System.out.println("Problema: " + problemas[i]);
-                        System.out.println("Situacao: " + status[i]);
+                        System.out.println("Situação: " + status[i]);
                         for (int j = 0; j < quantidadeServicos; j++) {
                             if (numeroAtendimento[j] == numero) {
-                                System.out.println("Servico: " + descricaoServicos[j]);
+                                System.out.println("Serviço: " + descricaoServicos[j]);
                                 System.out.printf("Valor: R$ %.2f%n", totalServico[j]);
                                 valorTotal += totalServico[j];
                             }
@@ -1141,7 +1141,7 @@ public class menu {
             } else if (opcao == 0) {
                 System.out.println("Voltando ao menu do administrador...");
             } else {
-                System.out.println("Opcao invalida!");
+                System.out.println("Opcão inválida!");
             }
         }
     }
@@ -1150,15 +1150,15 @@ public class menu {
     public static void menuPecas(Scanner sc) {
         int opcao = -1;
         while (opcao != 0) {
-            System.out.println("\n=== GERENCIAR PECAS ===");
+            System.out.println("\n=== GERENCIAR PEÇAS ===");
             avisarSemPrevisao();
-            System.out.println("1 - Cadastrar peca");
-            System.out.println("2 - Listar pecas");
-            System.out.println("3 - Listar pendentes");
-            System.out.println("4 - Buscar peca");
-            System.out.println("5 - Alterar peca");
-            System.out.println("6 - Marcar como recebida");
-            System.out.println("7 - Excluir peca");
+            System.out.println("1 - Cadastrar Peça");
+            System.out.println("2 - Listar Pecas");
+            System.out.println("3 - Listar Pendentes");
+            System.out.println("4 - Buscar Peça");
+            System.out.println("5 - Alterar Peçaa");
+            System.out.println("6 - Marcar como Recebida");
+            System.out.println("7 - Excluir Peça");
             System.out.println("0 - Voltar");
             System.out.print("Escolha: ");
             opcao = lerInt(sc);
@@ -1171,7 +1171,7 @@ public class menu {
                 case 6: marcarRecebida(sc); break;
                 case 7: excluirPeca(sc); break;
                 case 0: System.out.println("Voltando ao menu..."); break;
-                default: System.out.println("Opcao invalida!");
+                default: System.out.println("Opcao inválida!");
             }
         }
     }
@@ -1180,7 +1180,7 @@ public class menu {
     static void cadastrarPeca(Scanner sc) {
 
         if (totalPecas >= LIMITE) {
-            System.out.println("Limite de pecas atingido!");
+            System.out.println("Limite de Peças atingido!");
             return;
         }
 
@@ -1194,29 +1194,29 @@ public class menu {
 
         // a peça tem que estar ligada a um atendimento que existe
         if (atendimento < 1 || atendimento > totalAtendimentos) {
-            System.out.println("Atendimento nao existe. Registre o atendimento primeiro.");
+            System.out.println("Atendimento não existe. Registre o atendimento primeiro.");
             return;
         }
 
         if (status[atendimento - 1].equals("Entregue")) {
-            System.out.println("Esse atendimento ja foi entregue.");
+            System.out.println("Esse atendimento já foi entregue.");
             return;
         }
 
-        System.out.print("Nome da peca: ");
+        System.out.print("Nome da Peça: ");
         String nome = sc.nextLine();
         System.out.print("Quantidade: ");
         int quantidade = lerInt(sc);
-        System.out.print("Valor unitario R$ (0 se ainda nao souber): ");
+        System.out.print("Valor unitario R$ (0 se ainda não souber): ");
         double valor = lerDouble(sc);
-        System.out.print("Fornecedor (Enter se nao souber): ");
+        System.out.print("Fornecedor (Enter se não souber): ");
         String fornecedor = sc.nextLine();
-        System.out.print("Previsao de chegada dd/mm/aaaa (Enter se nao souber): ");
+        System.out.print("Previsao de chegada dd/mm/aaaa (Enter se não souber): ");
         String previsao = sc.nextLine();
 
         // valida os campos obrigatórios
         if (nome.isBlank() || quantidade < 1 || valor < 0 || !Double.isFinite(valor)) {
-            System.out.println("Dados invalidos! Cadastro cancelado.");
+            System.out.println("Dados inválidos! Cadastro cancelado.");
             return;
         }
 
@@ -1229,42 +1229,69 @@ public class menu {
 
         adicionarPeca(nome, quantidade, valor, fornecedor, previsao, atendimento);
 
-        System.out.println("Peca cadastrada! O atendimento " + atendimento + " ficou como: Aguardando peca");
+        System.out.println("Peça cadastrada! O atendimento " + atendimento + " ficou como: Aguardando Peça");
     }
 
+    // ==================== PERFIL DO FUNCIONARIO ====================
+public static void verPerfilFuncionario() {
+
+    System.out.println("\n========== MEU PERFIL ==========");
+
+    boolean encontrado = false;
+
+    for (int i = 0; i < totalFuncionarios; i++) {
+
+        if (nomesFuncionarios[i].equalsIgnoreCase(funcionarioLogado)) {
+
+            System.out.println("Nome: " + nomesFuncionarios[i]);
+            System.out.println("Telefone: " + telefonesFuncionarios[i]);
+            System.out.println("Cargo: " + cargosFuncionarios[i]);
+            System.out.println("Situacao: " + situacoesFuncionarios[i]);
+
+            encontrado = true;
+            break;
+        }
+    }
+
+    if (!encontrado) {
+        System.out.println("Dados do Funcionário não encontrados.");
+    }
+
+    System.out.println("================================");
+}
     // ==================== SOLICITAR (FUNCIONÁRIO) ====================
     // O funcionário só informa a peça e a quantidade.
     // O chefe depois preenche valor, fornecedor e previsão (opção 5 do menu de peças)
     static void solicitarPeca(Scanner sc, int atendimento) {
         if (atendimento < 1 || atendimento > totalAtendimentos) {
-            System.out.println("Atendimento invalido!");
+            System.out.println("Atendimento inválido!");
             return;
         }
 
         if (totalPecas >= LIMITE) {
-            System.out.println("Limite de pecas atingido!");
+            System.out.println("Limite de Peças atingido!");
             return;
         }
 
         if (status[atendimento - 1].equals("Entregue")) {
-            System.out.println("Esse atendimento ja foi entregue.");
+            System.out.println("Esse atendimento já foi entregue.");
             return;
         }
 
-        System.out.print("Nome da peca necessaria: ");
+        System.out.print("Nome da peca necessária: ");
         String nome = sc.nextLine();
         System.out.print("Quantidade: ");
         int quantidade = lerInt(sc);
 
         if (nome.isBlank() || quantidade < 1) {
-            System.out.println("Dados invalidos! Solicitacao cancelada.");
+            System.out.println("Dados inválidos! Solicitação cancelada.");
             return;
         }
 
         adicionarPeca(nome, quantidade, 0, "A definir", "A definir", atendimento);
 
-        System.out.println("Solicitacao registrada! O chefe vai informar valor e previsao de chegada.");
-        System.out.println("O atendimento " + atendimento + " ficou como: Aguardando peca");
+        System.out.println("Solicitação registrada! O chefe vai informar valor e previsão de chegada.");
+        System.out.println("O atendimento " + atendimento + " ficou como: Aguardando Peça");
     }
 
     // Guarda a peça nos vetores (é usada pelo chefe e pelo funcionário)
@@ -1284,7 +1311,7 @@ public class menu {
         totalPecas++;
 
         // o atendimento fica esperando a peça chegar
-        status[atendimento - 1] = "Aguardando peca";
+        status[atendimento - 1] = "Aguardando Peça";
     }
 
     // ==================== PEÇAS DO CADASTRO DE SERVIÇOS ====================
@@ -1297,12 +1324,12 @@ public class menu {
     static void registrarPecaDoServico(String nome, double valor, boolean disponivel, int atendimento, int servico, int posicaoPeca) {
 
         if (totalPecas >= LIMITE) {
-            System.out.println("Limite de pecas atingido! A peca " + nome + " nao entrou no Gerenciar Pecas.");
+            System.out.println("Limite de Peças atingido! A Peça " + nome + " não entrou no Gerenciar Peças.");
             return;
         }
 
         if (status[atendimento - 1].equals("Entregue")) {
-            System.out.println("Atendimento ja entregue. A peca " + nome + " nao entrou no Gerenciar Pecas.");
+            System.out.println("Atendimento já entregue. A Peça " + nome + " não entrou no Gerenciar Peças.");
             return;
         }
 
@@ -1313,7 +1340,7 @@ public class menu {
             pecaQuantidade[totalPecas] = 1;
             pecaValor[totalPecas] = valor;
             pecaFornecedor[totalPecas] = "Estoque da oficina";
-            pecaPrevisao[totalPecas] = "Ja disponivel";
+            pecaPrevisao[totalPecas] = "Já Disponível";
             pecaAtendimento[totalPecas] = atendimento;
             pecaSituacao[totalPecas] = "Recebida";
             pecaServico[totalPecas] = servico;
@@ -1334,7 +1361,7 @@ public class menu {
     static void listarPecas(boolean admin) {
 
         if (totalPecas == 0) {
-            System.out.println("Nenhuma peca cadastrada!");
+            System.out.println("Nenhuma Peça Dadastrada!");
         } else {
             for (int i = 0; i < totalPecas; i++) {
                 mostrarPeca(i, admin);
@@ -1354,7 +1381,7 @@ public class menu {
         }
 
         if (!achou) {
-            System.out.println("Nenhuma peca pendente!");
+            System.out.println("Nenhuma Peça Pendente!");
         }
     }
 
@@ -1371,13 +1398,13 @@ public class menu {
         }
 
         if (!achou) {
-            System.out.println("Nenhuma peca para este atendimento.");
+            System.out.println("Nenhuma Peça para este Atendimento.");
         }
     }
 
     static void buscarPeca(Scanner sc) {
 
-        System.out.print("Digite o nome da peca ou a placa do veiculo: ");
+        System.out.print("Digite o nome da Peça ou a Placa do Veículo: ");
         String busca = sc.nextLine().trim();
 
         boolean encontrou = false;
@@ -1392,7 +1419,7 @@ public class menu {
         }
 
         if (!encontrou) {
-            System.out.println("Peca nao encontrada!");
+            System.out.println("Peça não encontrada!");
         }
     }
 
@@ -1405,9 +1432,9 @@ public class menu {
 
         if (admin) {
             if (pecaValor[i] == 0) {
-                System.out.println("Valor unitario: a definir");
+                System.out.println("Valor unitário: a definir");
             } else {
-                System.out.printf("Valor unitario: R$ %.2f%n", pecaValor[i]);
+                System.out.printf("Valor unitário: R$ %.2f%n", pecaValor[i]);
             }
         }
 
@@ -1424,15 +1451,15 @@ public class menu {
     static void alterarPeca(Scanner sc) {
 
         if (totalPecas == 0) {
-            System.out.println("Nenhuma peca cadastrada!");
+            System.out.println("Nenhuma Peça cadastrada!");
             return;
         }
 
-        System.out.print("Numero da peca na lista: ");
+        System.out.print("Numero da Peça na lista: ");
         int numero = lerInt(sc);
 
         if (numero < 1 || numero > totalPecas) {
-            System.out.println("Peca nao encontrada!");
+            System.out.println("Peca Não encontrada!");
             return;
         }
 
@@ -1441,9 +1468,9 @@ public class menu {
 
         System.out.println("\nO que deseja alterar?");
         System.out.println("1 - Quantidade");
-        System.out.println("2 - Valor unitario");
+        System.out.println("2 - Valor unitário");
         System.out.println("3 - Fornecedor");
-        System.out.println("4 - Previsao de chegada");
+        System.out.println("4 - Previsão de chegada");
         System.out.println("0 - Cancelar");
         System.out.print("Escolha: ");
         int campo = lerInt(sc);
@@ -1453,54 +1480,54 @@ public class menu {
             System.out.print("Nova quantidade: ");
             int quantidade = lerInt(sc);
             if (quantidade < 1) {
-                System.out.println("Quantidade invalida!");
+                System.out.println("Quantidade Inválida!");
             } else {
                 pecaQuantidade[i] = quantidade;
                 atualizarValorPecaServico(i);
-                System.out.println("Peca alterada!");
+                System.out.println("Peça alterada!");
             }
 
         } else if (campo == 2) {
 
-            System.out.print("Novo valor unitario R$: ");
+            System.out.print("Novo valor unitário R$: ");
             double valor = lerDouble(sc);
             if (valor < 0 || !Double.isFinite(valor)) {
-                System.out.println("Valor invalido!");
+                System.out.println("Valor inválido!");
             } else {
                 pecaValor[i] = valor;
                 atualizarValorPecaServico(i);
-                System.out.println("Peca alterada!");
+                System.out.println("Peça alterada!");
             }
 
         } else if (campo == 3) {
 
-            System.out.print("Novo fornecedor: ");
+            System.out.print("Novo Fornecedor: ");
             String fornecedor = sc.nextLine();
             if (fornecedor.isBlank()) {
-                System.out.println("Fornecedor invalido!");
+                System.out.println("Fornecedor inválido!");
             } else {
                 pecaFornecedor[i] = fornecedor;
-                System.out.println("Peca alterada!");
+                System.out.println("Peça alterada!");
             }
 
         } else if (campo == 4) {
 
-            System.out.print("Nova previsao de chegada (dd/mm/aaaa): ");
+            System.out.print("Nova previsão de chegada (dd/mm/aaaa): ");
             String previsao = sc.nextLine();
             if (previsao.isBlank()) {
-                System.out.println("Previsao invalida!");
+                System.out.println("Previsão inválida!");
             } else {
                 pecaPrevisao[i] = previsao;
-                System.out.println("Peca alterada!");
+                System.out.println("Peça alterada!");
             }
 
         } else if (campo == 0) {
 
-            System.out.println("Alteracao cancelada.");
+            System.out.println("Alteracao Cancelada.");
 
         } else {
 
-            System.out.println("Opcao invalida!");
+            System.out.println("Opcao Inválida!");
         }
     }
 
@@ -1508,22 +1535,22 @@ public class menu {
     static void marcarRecebida(Scanner sc) {
 
         if (totalPecas == 0) {
-            System.out.println("Nenhuma peca cadastrada!");
+            System.out.println("Nenhuma Peça Cadastrada!");
             return;
         }
 
-        System.out.print("Numero da peca na lista: ");
+        System.out.print("Numero da Peça na lista: ");
         int numero = lerInt(sc);
 
         if (numero < 1 || numero > totalPecas) {
-            System.out.println("Peca nao encontrada!");
+            System.out.println("Peça não encontrada!");
             return;
         }
 
         int i = numero - 1;
 
         if (pecaSituacao[i].equals("Recebida")) {
-            System.out.println("Essa peca ja foi marcada como recebida!");
+            System.out.println("Essa Peça ja foi marcada como recebida!");
             return;
         }
 
@@ -1531,10 +1558,10 @@ public class menu {
 
         // se a peça veio do cadastro de serviços, a situação lá também passa a ser Disponivel
         if (pecaServico[i] >= 0) {
-            statusPeca[pecaServico[i]][pecaPosicao[i]] = "Disponivel";
+            statusPeca[pecaServico[i]][pecaPosicao[i]] = "Disponível";
         }
 
-        System.out.println("Peca marcada como recebida!");
+        System.out.println("Peça marcada como recebida!");
 
         // se não sobrou peça pendente, o atendimento volta pra manutenção
         liberarAtendimento(pecaAtendimento[i]);
@@ -1544,15 +1571,15 @@ public class menu {
     static void excluirPeca(Scanner sc) {
 
         if (totalPecas == 0) {
-            System.out.println("Nenhuma peca cadastrada!");
+            System.out.println("Nenhuma Peça Cadastrada!");
             return;
         }
 
-        System.out.print("Numero da peca na lista: ");
+        System.out.print("Numero da Peça na lista: ");
         int numero = lerInt(sc);
 
         if (numero < 1 || numero > totalPecas) {
-            System.out.println("Peca nao encontrada!");
+            System.out.println("Peça não encontrada!");
             return;
         }
 
@@ -1560,13 +1587,13 @@ public class menu {
 
         // peça recebida faz parte do histórico do atendimento, então não pode ser excluída
         if (pecaSituacao[i].equals("Recebida")) {
-            System.out.println("Peca recebida faz parte do historico e nao pode ser excluida.");
+            System.out.println("Peça recebida faz parte do histórico e não pode ser excluída.");
             return;
         }
 
         // peça que veio de um serviço cadastrado também não é excluída (o serviço continua usando ela)
         if (pecaServico[i] >= 0) {
-            System.out.println("Essa peca faz parte de um servico cadastrado e nao pode ser excluida.");
+            System.out.println("Essa Peça faz parte de um serviço cadastrado e não pode ser excluída.");
             System.out.println("Quando ela chegar, marque como recebida.");
             return;
         }
@@ -1576,7 +1603,7 @@ public class menu {
         String resposta = sc.nextLine();
 
         if (!resposta.equalsIgnoreCase("S")) {
-            System.out.println("Exclusao cancelada.");
+            System.out.println("Exclusão Cancelada.");
             return;
         }
 
@@ -1596,7 +1623,7 @@ public class menu {
         }
 
         totalPecas--;
-        System.out.println("Peca excluida!");
+        System.out.println("Peça excluída!");
 
         liberarAtendimento(atendimento);
     }
@@ -1619,8 +1646,8 @@ public class menu {
     static void liberarAtendimento(int atendimento) {
 
         if (!temPendente(atendimento) && status[atendimento - 1].equals("Aguardando peca")) {
-            status[atendimento - 1] = "Em manutencao";
-            System.out.println("O atendimento " + atendimento + " voltou para: Em manutencao");
+            status[atendimento - 1] = "Em manutenção";
+            System.out.println("O atendimento " + atendimento + " voltou para: Em manutenção");
         }
     }
 
@@ -1637,7 +1664,7 @@ public class menu {
         }
 
         if (quantidade > 0) {
-            System.out.println("\n>>> ATENCAO: " + quantidade + " peca(s) pendente(s) sem previsao de chegada. Use a opcao 5 para informar.");
+            System.out.println("\n>>> ATENCAO: " + quantidade + " Peça(s) pendente(s) sem previsão de chegada. Use a opcão 5 para informar.");
         }
     }
 
