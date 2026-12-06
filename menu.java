@@ -75,7 +75,7 @@ public class menu {
 
         while (tipoUsuario != 1 && tipoUsuario != 2) {
             System.out.println("Digite 1 para Administrador");
-            System.out.println("Digite 2 para Funcionario\n");
+            System.out.println("Digite 2 para Funcionário\n");
             tipoUsuario = lerInt(usuario);
             if (tipoUsuario != 1 && tipoUsuario != 2) {
                 System.out.println("Opção Inválida! Tente Novamente.\n");
