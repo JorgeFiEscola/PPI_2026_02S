@@ -716,7 +716,7 @@ public class menu {
                             break;
                         }
                         descricaoServicos[posicao] = descricao;
-                        System.out.print("Valor da mao de obra: R$ ");
+                        System.out.print("Valor da mão de obra: R$ ");
                         double valorMaoObra = lerDouble(tec);
                         if (valorMaoObra < 0 || !Double.isFinite(valorMaoObra)) {
                             System.out.println("Valor Inválido. Cadastro Cancelado.");
@@ -760,13 +760,13 @@ public class menu {
                         if (!cadastroValido) {
                             break;
                         }
-                        // Define o responsavel pelo servico.
-                        // No painel do funcionario, usa automaticamente quem fez login.
+                        // Define o responsável pelo serviço.
+                        // No painel do funcionário, usa automaticamente quem fez login.
                         String responsavel;
                         if (!funcionarioLogado.isBlank()) {
                             responsavel = funcionarioLogado;
                         } else {
-                            System.out.print("Funcionário responsavel pelo serviço: ");
+                            System.out.print("Funcionário responsável pelo serviço: ");
                             responsavel = tec.nextLine().trim();
                             if (responsavel.isBlank()) {
                                 System.out.println("Funcionário obrigatório. Cadastro cancelado.");
@@ -788,7 +788,7 @@ public class menu {
                     break;
 
                 case 2:
-                    System.out.print("Numero do atendimento para consultar: ");
+                    System.out.print("Número do atendimento para consultar: ");
                     int atendimentoBusca = lerInt(tec);
                     boolean encontrou = false;
                     double totalAtendimento = 0;
@@ -818,7 +818,7 @@ public class menu {
                     System.out.println("Voltando ao menu...");
                     break;
                 default:
-                    System.out.println("Opcao invalida.");
+                    System.out.println("Opção inválida.");
             }
         } while (opcao != 0);
     }
@@ -1153,10 +1153,10 @@ public class menu {
             System.out.println("\n=== GERENCIAR PEÇAS ===");
             avisarSemPrevisao();
             System.out.println("1 - Cadastrar Peça");
-            System.out.println("2 - Listar Pecas");
+            System.out.println("2 - Listar Peças");
             System.out.println("3 - Listar Pendentes");
             System.out.println("4 - Buscar Peça");
-            System.out.println("5 - Alterar Peçaa");
+            System.out.println("5 - Alterar Peça");
             System.out.println("6 - Marcar como Recebida");
             System.out.println("7 - Excluir Peça");
             System.out.println("0 - Voltar");
@@ -1171,7 +1171,7 @@ public class menu {
                 case 6: marcarRecebida(sc); break;
                 case 7: excluirPeca(sc); break;
                 case 0: System.out.println("Voltando ao menu..."); break;
-                default: System.out.println("Opcao inválida!");
+                default: System.out.println("Opção inválida!");
             }
         }
     }
@@ -1189,7 +1189,7 @@ public class menu {
             return;
         }
 
-        System.out.print("Numero do atendimento que precisa da peca: ");
+        System.out.print("Número do atendimento que precisa da peça: ");
         int atendimento = lerInt(sc);
 
         // a peça tem que estar ligada a um atendimento que existe
@@ -1278,7 +1278,7 @@ public static void verPerfilFuncionario() {
             return;
         }
 
-        System.out.print("Nome da peca necessária: ");
+        System.out.print("Nome da Peça necessária: ");
         String nome = sc.nextLine();
         System.out.print("Quantidade: ");
         int quantidade = lerInt(sc);
@@ -1361,7 +1361,7 @@ public static void verPerfilFuncionario() {
     static void listarPecas(boolean admin) {
 
         if (totalPecas == 0) {
-            System.out.println("Nenhuma Peça Dadastrada!");
+            System.out.println("Nenhuma Peça Cadastrada!");
         } else {
             for (int i = 0; i < totalPecas; i++) {
                 mostrarPeca(i, admin);
@@ -1426,7 +1426,7 @@ public static void verPerfilFuncionario() {
     // mostra os dados de uma peça (i é a posição no vetor)
     static void mostrarPeca(int i, boolean admin) {
 
-        System.out.println("\nPeca " + (i + 1));
+        System.out.println("\nPeça " + (i + 1));
         System.out.println("Nome: " + pecaNome[i]);
         System.out.println("Quantidade: " + pecaQuantidade[i]);
 
@@ -1441,10 +1441,10 @@ public static void verPerfilFuncionario() {
         System.out.println("Fornecedor: " + pecaFornecedor[i]);
         System.out.println("Atendimento: " + pecaAtendimento[i] + " (placa " + placasAtendimento[pecaAtendimento[i] - 1] + ")");
         if (pecaServico[i] >= 0) {
-            System.out.println("Servico: " + descricaoServicos[pecaServico[i]]);
+            System.out.println("Serviço: " + descricaoServicos[pecaServico[i]]);
         }
-        System.out.println("Previsao de chegada: " + pecaPrevisao[i]);
-        System.out.println("Situacao: " + pecaSituacao[i]);
+        System.out.println("Previsão de chegada: " + pecaPrevisao[i]);
+        System.out.println("Situação: " + pecaSituacao[i]);
     }
 
     // ==================== ALTERAR ====================
@@ -1455,11 +1455,11 @@ public static void verPerfilFuncionario() {
             return;
         }
 
-        System.out.print("Numero da Peça na lista: ");
+        System.out.print("Número da Peça na lista: ");
         int numero = lerInt(sc);
 
         if (numero < 1 || numero > totalPecas) {
-            System.out.println("Peca Não encontrada!");
+            System.out.println("Peça Não encontrada!");
             return;
         }
 
@@ -1523,11 +1523,11 @@ public static void verPerfilFuncionario() {
 
         } else if (campo == 0) {
 
-            System.out.println("Alteracao Cancelada.");
+            System.out.println("Alteração Cancelada.");
 
         } else {
 
-            System.out.println("Opcao Inválida!");
+            System.out.println("Opção Inválida!");
         }
     }
 
@@ -1539,7 +1539,7 @@ public static void verPerfilFuncionario() {
             return;
         }
 
-        System.out.print("Numero da Peça na lista: ");
+        System.out.print("Número da Peça na lista: ");
         int numero = lerInt(sc);
 
         if (numero < 1 || numero > totalPecas) {
@@ -1575,7 +1575,7 @@ public static void verPerfilFuncionario() {
             return;
         }
 
-        System.out.print("Numero da Peça na lista: ");
+        System.out.print("Número da Peça na lista: ");
         int numero = lerInt(sc);
 
         if (numero < 1 || numero > totalPecas) {
@@ -1664,7 +1664,7 @@ public static void verPerfilFuncionario() {
         }
 
         if (quantidade > 0) {
-            System.out.println("\n>>> ATENCAO: " + quantidade + " Peça(s) pendente(s) sem previsão de chegada. Use a opcão 5 para informar.");
+            System.out.println("\n>>> ATENÇÃO: " + quantidade + " Peça(s) pendente(s) sem previsão de chegada. Use a opção 5 para informar.");
         }
     }
 
