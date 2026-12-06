@@ -138,7 +138,7 @@ public class menu {
         boolean sair = false;
         while (!sair) {
             System.out.println("\n--Menu do Adm--\n");
-            System.out.println("1. Visao geral da Oficina");
+            System.out.println("1. Visão geral da Oficina");
             System.out.println("2. Gerenciar Atendimentos");
             System.out.println("3. Gerenciar Clientes");
             System.out.println("4. Gerenciar Veículos");
@@ -147,7 +147,7 @@ public class menu {
             System.out.println("7. Gerenciar Peças");
             System.out.println("8. Histórico e Relatórios");
             System.out.println("0. Sair");
-            System.out.print("Escolha uma Opcão: ");
+            System.out.print("Escolha uma Opção: ");
             int opcao = lerInt(usuario);
             System.out.println();
 
