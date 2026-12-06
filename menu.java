@@ -575,7 +575,7 @@ public class menu {
                     String nome = sc.nextLine();
                     System.out.print("Telefone: ");
                     String telefone = sc.nextLine();
-                    System.out.print("Endereco: ");
+                    System.out.print("Endereço: ");
                     String endereco = sc.nextLine();
                     if (nome.isBlank() || telefone.isBlank() || endereco.isBlank()) {
                         System.out.println("Preencha todos os campos!");
@@ -584,14 +584,14 @@ public class menu {
                         telefones[totalClientes] = telefone;
                         enderecos[totalClientes] = endereco;
                         totalClientes++;
-                        System.out.println("Cliente cadastrado!");
+                        System.out.println("Cliente Cadastrado!");
                     }
                 } else {
-                    System.out.println("Limite de Clientes atingido!");
+                    System.out.println("Limite de Clientes Atingido!");
                 }
             } else if (opcao == 2) {
                 if (totalClientes == 0) {
-                    System.out.println("Nenhum Cliente cadastrado!");
+                    System.out.println("Nenhum Cliente Cadastrado!");
                 } else {
                     for (int i = 0; i < totalClientes; i++) {
                         System.out.println("\nCliente " + (i + 1));
@@ -898,25 +898,25 @@ public class menu {
                 }
             } else if (opcao == 2) {
                 if (totalVeiculos >= 100) {
-                    System.out.println("Limite de veículos atingido!");
+                    System.out.println("Limite de Veículos atingido!");
                     continue;
                 }
                 int i = totalVeiculos;
-                System.out.print("Cadastre a placa do veículo: ");
+                System.out.print("Cadastre a placa do Veículo: ");
                 String placa = enter.nextLine();
-                System.out.print("Cadastre o modelo do veículo: ");
+                System.out.print("Cadastre o modelo do Veículo: ");
                 String modelo = enter.nextLine();
-                System.out.print("Cadastre a marca do veículo: ");
+                System.out.print("Cadastre a marca do Veículo: ");
                 String marca = enter.nextLine();
-                System.out.print("Cadastre a quilometragem do veículo: ");
+                System.out.print("Cadastre a quilometragem do Veículo: ");
                 int km = lerInt(enter);
-                System.out.print("Cadastre o ano do veículo: ");
+                System.out.print("Cadastre o ano do Veículo: ");
                 int ano = lerInt(enter);
                 while (ano < 1886 || ano > 9999) {
                     System.out.print("Ano inválido! Insira novamente: ");
                     ano = lerInt(enter);
                 }
-                System.out.print("Cadastre o dono do veículo: ");
+                System.out.print("Cadastre o dono do Veículo: ");
                 String dono = enter.nextLine();
 
                 if (placa.isBlank() || modelo.isBlank() || marca.isBlank() || dono.isBlank() || km < 0) {
