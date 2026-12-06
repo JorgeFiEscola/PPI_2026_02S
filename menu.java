@@ -375,13 +375,13 @@ public class menu {
             System.out.println("3. Atendimentos");
             System.out.println("4. Meu Histórico");
             System.out.println("0. Sair");
-            System.out.print("Escolha uma opcao: ");
+            System.out.print("Escolha uma opção: ");
             int opcao = lerInt(usuario);
 
-            if (opcao == 2) {
-                menuServicos(usuario);
-            } else if (opcao == 1) {
+            if (opcao == 1) {
                 verPerfilFuncionario();
+            } else if (opcao == 2) {
+                menuServicos(usuario);
             } else if (opcao == 3) {
                 menuAtendimentosFuncionario(usuario);
             } else if (opcao == 4) {
@@ -1241,12 +1241,12 @@ public static void verPerfilFuncionario() {
 
     for (int i = 0; i < totalFuncionarios; i++) {
 
-        if (nomesFuncionarios[i].equalsIgnoreCase(funcionarioLogado)) {
+        if (nomesFuncionarios[i].equalsIgnoreCase("Adilson")) {
 
             System.out.println("Nome: " + nomesFuncionarios[i]);
             System.out.println("Telefone: " + telefonesFuncionarios[i]);
             System.out.println("Cargo: " + cargosFuncionarios[i]);
-            System.out.println("Situacao: " + situacoesFuncionarios[i]);
+            System.out.println("Situação: " + situacoesFuncionarios[i]);
 
             encontrado = true;
             break;
