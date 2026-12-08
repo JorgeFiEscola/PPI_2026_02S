@@ -24,7 +24,7 @@ public class menu {
     static double[] maoObra = new double[MAX_SERVICOS];
     static int[] numeroAtendimento = new int[MAX_SERVICOS];
     static double[] totalServico = new double[MAX_SERVICOS];
-    static String[] funcionariosServicos = new String[MAX_SERVICOS]; // Funcionario responsavel pelo servico
+    static String[] funcionariosServicos = new String[MAX_SERVICOS]; 
     static String[][] descricaoPeca = new String[MAX_SERVICOS][MAX_PECAS];
     static double[][] valorPeca = new double[MAX_SERVICOS][MAX_PECAS];
     static String[][] statusPeca = new String[MAX_SERVICOS][MAX_PECAS];
@@ -46,7 +46,7 @@ public class menu {
     static String[] cargosFuncionarios = new String[100];
     static String[] situacoesFuncionarios = new String[100];
     static int totalFuncionarios = 0;
-    static String funcionarioLogado = ""; // Nome do funcionario autenticado
+    static String funcionarioLogado = ""; 
 
     // GERENCIAMENTO DE PECAS
     static final int LIMITE = MAX_SERVICOS * MAX_PECAS + 100;
@@ -111,7 +111,7 @@ public class menu {
         usuario.close();
     }
 
-    // Evita erro se alguem digitar texto em vez de um numero inteiro.
+   
     public static int lerInt(Scanner sc) {
         while (true) {
             String entrada = sc.nextLine().trim();
